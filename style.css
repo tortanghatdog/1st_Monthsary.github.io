@@ -1,0 +1,585 @@
+:root {
+  --cream: #fdf6ee;
+  --parchment: #f5e9d6;
+  --blush: #f2c4c4;
+  --rose: #c97b84;
+  --dusty: #d4a0a8;
+  --sage: #a8b89a;
+  --mauve: #9b7b8a;
+  --sepia: #7a5c4e;
+  --ink: #3d2b1f;
+  --ink2: #5c3d2e;
+  --gold: #c8a96e;
+  --gold2: #e8cc99;
+  --paper: rgba(253, 246, 238, 0.85);
+  --shadow: rgba(61, 43, 31, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--parchment);
+  color: var(--ink);
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+.scroll-wrap {
+  position: relative;
+  z-index: 4;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 64px 24px 120px;
+}
+
+/* Divider */
+.divider {
+  text-align: center;
+  margin: 48px 0 36px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+.divider-icon {
+  font-size: 16px;
+  color: var(--gold);
+  opacity: 0.8;
+}
+
+/* Heading Section */
+.section-tag {
+  font-family: "IM Fell English", serif;
+  font-size: 14px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--mauve);
+  margin-bottom: 10px;
+}
+
+/* Card / Paper Block */
+.card {
+  background: var(--paper);
+  border: 1px solid rgba(200, 169, 110, 0.3);
+  border-radius: 4px;
+  padding: 36px 32px;
+  box-shadow:
+    0 2px 0 rgba(200, 169, 110, 0.2),
+    0 6px 24px var(--shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  position: relative;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 27px,
+    rgba(200, 169, 110, 0.06) 28px
+  );
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding-top: 24px;
+  animation: fadeRise 0.9s ease both;
+}
+.hero-eyebrow {
+  font-family: "IM Fell English", serif;
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--mauve);
+  margin-bottom: 18px;
+}
+.hero-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(42px, 10vw, 72px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--rose);
+}
+.hero-sub {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--sepia);
+  margin-bottom: 36px;
+  line-height: 1.7;
+}
+@keyframes sealPop {
+  from {
+    transform: scale(0) rotate(-30deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+/* Section 1 - Counter */
+.counter-wrap {
+  animation: fadeRise 0.8s 0.15s ease both;
+}
+.counter-grid {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 22px 0 16px;
+}
+.cunit {
+  flex: 1 1 80px;
+  max-width: 110px;
+  background: rgba(242, 196, 196, 0.13);
+  border: 1px solid rgba(200, 169, 110, 0.25);
+  border-radius: 4px;
+  padding: 16px 10px 12px;
+  text-align: center;
+}
+.cnum {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 38px;
+  font-weight: 500;
+  color: var(--rose);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1px;
+}
+.clabel {
+  font-size: 11px; /* Increased from 9px */
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mauve);
+  margin-top: 5px;
+}
+.counter-verse {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 16px; /* Increased from 15px */
+  color: var(--sepia);
+  text-align: center;
+  line-height: 1.8;
+}
+
+/* Section 2 - Mini Game */
+.game-wrap {
+  animation: fadeRise 0.8s 0.2s ease both;
+}
+
+.game-intro {
+  text-align: center;
+}
+
+.game-icon {
+  font-size: 44px;
+  margin-bottom: 16px;
+  animation: float 2.5s ease-in-out infinite;
+}
+
+.game-desc {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--sepia);
+  line-height: 1.9;
+  margin-bottom: 22px;
+}
+.game-desc strong {
+  font-style: normal;
+  color: var(--rose);
+}
+.game-desc em {
+  color: var(--mauve);
+}
+
+.game-start-btn {
+  display: inline-block;
+  padding: 13px 32px;
+  background: linear-gradient(135deg, var(--rose), var(--mauve));
+  color: #fff;
+  border: none;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  border-radius: 30px;
+  box-shadow: 0 3px 14px rgba(201, 123, 132, 0.35);
+  transition: all 0.25s;
+}
+.game-start-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(201, 123, 132, 0.45);
+}
+
+/* HUD */
+.game-hud {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.hud-item {
+  font-family: "IM Fell English", serif;
+  font-size: 13px;
+  color: var(--mauve);
+  letter-spacing: 0.06em;
+}
+.hud-item strong {
+  color: var(--rose);
+}
+.hud-reset {
+  background: transparent;
+  border: 1px solid var(--dusty);
+  color: var(--mauve);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-family: "IM Fell English", serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.hud-reset:hover {
+  border-color: var(--rose);
+  color: var(--rose);
+}
+
+/* CANVAS */
+#gameCanvas {
+  display: block;
+  width: 100%;
+  border: 1px solid rgba(200, 169, 110, 0.3);
+  border-radius: 6px;
+  background: rgba(253, 246, 238, 0.55);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* Maze D-Pad */
+.maze-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 14px;
+  user-select: none;
+}
+.dpad-row {
+  display: flex;
+  gap: 4px;
+}
+.dpad-btn {
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--gold);
+  background: rgba(242, 196, 196, 0.18);
+  color: var(--rose);
+  font-size: 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+.dpad-btn:active {
+  background: var(--rose);
+  color: #fff;
+  transform: scale(0.95);
+}
+
+.game-tap-hint {
+  text-align: center;
+  margin-top: 10px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--dusty);
+}
+
+/* WIN / LOSE */
+.game-win,
+.game-lose {
+  text-align: center;
+  padding: 12px 0;
+}
+
+.win-icon,
+.lose-icon {
+  font-size: 48px;
+  margin-bottom: 14px;
+  animation: sealPop 0.5s cubic-bezier(0.17, 0.67, 0.3, 1.4) both;
+}
+
+.win-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.win-sub {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--sepia);
+  margin-bottom: 18px;
+}
+
+.revealed-pass {
+  display: inline-block;
+  padding: 14px 36px;
+  background: rgba(242, 196, 196, 0.18);
+  border: 1.5px solid var(--rose);
+  border-radius: 4px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--rose);
+  letter-spacing: 0.18em;
+  box-shadow: 0 2px 18px rgba(201, 123, 132, 0.2);
+  animation: fadeRise 0.6s ease both;
+}
+
+/* Section 3 - Secret Letter */
+.secret-wrap {
+  animation: fadeRise 0.8s 0.25s ease both;
+}
+
+.envelope-icon {
+  font-size: 40px;
+  text-align: center;
+  margin-bottom: 18px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.unlock-hint {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--sepia);
+  text-align: center;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+.unlock-hint strong {
+  color: var(--rose);
+  font-style: normal;
+}
+
+/* styled input row */
+.ink-field-wrap {
+  position: relative;
+  margin-bottom: 8px;
+}
+.ink-field-label {
+  font-size: 11px; /* Increased from 9px */
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--mauve);
+  margin-bottom: 6px;
+  display: block;
+}
+.ink-field {
+  width: 100%;
+  background: rgba(253, 246, 238, 0.7);
+  border: none;
+  border-bottom: 1.5px solid var(--gold);
+  padding: 10px 4px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.25s;
+  font-style: italic;
+}
+.ink-field:focus {
+  border-bottom-color: var(--rose);
+}
+.ink-field::placeholder {
+  color: var(--dusty);
+  opacity: 0.7;
+}
+
+.unlock-btn {
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+  background: linear-gradient(135deg, var(--rose), var(--mauve));
+  color: #fff;
+  border: none;
+  padding: 13px 20px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  border-radius: 3px;
+  box-shadow: 0 3px 14px rgba(201, 123, 132, 0.35);
+  transition: all 0.25s;
+}
+.unlock-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(201, 123, 132, 0.45);
+}
+.unlock-btn:active {
+  transform: translateY(0);
+}
+
+.unlock-err {
+  font-size: 14px; /* Increased from 12px */
+  color: #b85c5c;
+  text-align: center;
+  margin-top: 8px;
+  display: none;
+  font-style: italic;
+}
+
+/* the letter itself */
+.the-letter {
+  display: none;
+  opacity: 0;
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(200, 169, 110, 0.3);
+  transition: opacity 1s ease;
+}
+.the-letter.open {
+  display: block;
+}
+.the-letter.shown {
+  opacity: 1;
+}
+
+.letter-date {
+  font-family: "IM Fell English", serif;
+  font-size: 14px; /* Increased from 12px */
+  color: var(--mauve);
+  letter-spacing: 0.15em;
+  margin-bottom: 24px;
+}
+.letter-body {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px; /* Increased from 18px, but kept for consistency; adjust if needed */
+  font-style: italic;
+  color: var(--ink2);
+  line-height: 2;
+}
+.letter-body strong {
+  font-style: normal;
+  color: var(--rose);
+}
+.letter-body p + p {
+  margin-top: 18px;
+}
+.letter-sig {
+  margin-top: 28px;
+  text-align: right;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  color: var(--sepia);
+  font-style: italic;
+}
+.letter-sig span {
+  color: var(--rose);
+}
+
+/* Section 4 — CLOSING & PROMISE */
+.closing {
+  text-align: center;
+  animation: fadeRise 0.8s 0.5s ease both;
+}
+.closing-quote {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px; /* Increased from 20px */
+  font-style: italic;
+  color: var(--sepia);
+  line-height: 1.9;
+  margin: 16px 0 24px;
+}
+.closing-sig {
+  font-family: "IM Fell English", serif;
+  font-size: 15px; /* Increased from 13px */
+  letter-spacing: 0.2em;
+  color: var(--mauve);
+  text-transform: uppercase;
+}
+.heart-final {
+  font-size: 32px;
+  display: block;
+  margin: 18px auto 0;
+  animation: heartBeat 1.5s ease-in-out infinite;
+}
+@keyframes heartBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.2);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.15);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+/* Mobile */
+@media (max-width: 540px) {
+  .scroll-wrap {
+    padding: 48px 16px 100px;
+  }
+  .card {
+    padding: 28px 20px;
+  }
+  .cnum {
+    font-size: 28px;
+  }
+  .letter-body {
+    font-size: 17px;
+  }
+  .compliment-text {
+    font-size: 19px;
+    padding: 0 18px;
+  }
+  .capsule-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
